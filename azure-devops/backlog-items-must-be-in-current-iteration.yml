@@ -3,7 +3,7 @@ apiVersion: policyvault.io/v1
 kind: WorkItemQueryPolicy
 metadata:
   name: backlog-items-must-be-in-current-iteration
-  title: Backlog Items Must Be In Current Iteration
+  title: Backlog Items Must Be in Current Iteration
   description: >
     Flags requirement-category and bug-category work items whose iteration
     is not the selected team's current iteration. Requires $Project and $Team
@@ -31,7 +31,7 @@ source:
 policy:
   rules:
     - id: backlog-items-must-be-in-current-iteration
-      description: Work items must not match the outside-current-iteration query.
+      description: Work item must be assigned to the team's current iteration.
       mustBeInQueryResults: false
   severity: medium
   action: warn
