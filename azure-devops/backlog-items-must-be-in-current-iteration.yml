@@ -7,7 +7,8 @@ metadata:
   description: >
     Flags requirement-category and bug-category work items whose iteration
     is not the selected team's current iteration. Requires $Project and $Team
-    mappings for the current iteration expression.
+    mappings for the current iteration expression. The team must have a current
+    iteration set; otherwise, the policy will not execute.
   tags:
     - planning
     - iteration
