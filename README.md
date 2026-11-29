@@ -43,6 +43,8 @@ For tools that use `yaml-language-server` outside VS Code workspace settings, te
 
 GitHub Actions lints YAML files with `yamllint` and validates template schema/WIQL rules on every pull request and push to `main`. Pushes to `main` also calculate a release version with GitVersion, derive the release tag from GitVersion's `majorMinorPatch` output so the patch number advances on each new release, create a GitHub release for the tagged repository state, and upload each template YAML file as an explicit release asset for direct programmatic download.
 
+Generated release notes group pull requests labeled `bug` or `enhancement` into bug fixes and templates and enhancements, respectively. All other pull requests appear under other changes.
+
 ## Contributing
 
 Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.

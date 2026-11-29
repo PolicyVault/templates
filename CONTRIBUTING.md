@@ -75,6 +75,7 @@ Branch names must follow this pattern:
 ## Review Process
 
 - A maintainer will review your pull request as soon as possible.
+- Maintainers label pull requests `bug` for fixes or `enhancement` for new templates and enhancements so they appear in the corresponding release-note category. Labels on linked issues do not automatically label the pull request.
 - You may be asked to make changes — please address all review comments.
 - Once approved, a maintainer will merge the pull request.
 - Merges use **squash-and-merge** to keep the commit history clean.
