@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../schemas/template-catalog-entry.schema.json
+apiVersion: policyvault.io/v1
+kind: WorkItemQueryPolicy
+metadata:
+  name: backlog-items-must-be-in-current-iteration
+  title: Backlog Items Must Be In Current Iteration
+  description: >
+    Flags requirement-category and bug-category work items whose iteration
+    is not the selected team's current iteration. Requires $Project and $Team
+    mappings for the current iteration expression. The team must have a current
+    iteration set; otherwise, the policy will not execute.
+  tags:
+    - planning
+    - iteration
+    - backlog
+
+source:
+  platform: azure-devops
+  queryName: Policy - Backlog Items Outside Current Iteration
+  query: |
+    SELECT [System.Id], [System.WorkItemType], [System.Title], [System.AssignedTo],
+           [System.State], [System.IterationPath]
+    FROM WorkItems
+    WHERE [System.TeamProject] = @project
+      AND (
+        [System.WorkItemType] IN GROUP 'Microsoft.RequirementCategory'
+        OR [System.WorkItemType] IN GROUP 'Microsoft.BugCategory'
+      )
+      AND [System.IterationPath] <> @CurrentIteration('[$Project]\$Team')
+
+policy:
+  rules:
+    - id: backlog-items-must-be-in-current-iteration
+      description: Work items must not match the outside-current-iteration query.
+      mustBeInQueryResults: false
+  severity: medium
+  action: warn
